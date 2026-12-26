@@ -1,25 +1,27 @@
-# Tend · BabySync
+# BabySync
 
-Tend helps adult caregivers plan a day together. Assign a shift, add a task, record a nap and leave a note for the next caregiver. The web app and the iOS and Android clients share the same Express API and PostgreSQL database.
+BabySync is an open-source planner and activity log for caregivers. Share a daily schedule, assign tasks, time a nap and leave a note for the next shift. The app appears as **Tend** on screen.
 
-**Release candidate for testing with fictional households.** Read the [release review](RELEASE_REVIEW.md) before running a hosted service or distributing an app. The sample plans cover household organization. Weekly summaries count activities that people logged.
+The React web app and the Expo apps for iOS and Android share an Express API and PostgreSQL database.
 
-![A sample day in Tend with two caregivers, their share of scheduled time and the day's tasks](docs/schedule.png)
+[Try it locally](#try-it-locally) · [Run the mobile app](#run-the-expo-app) · [View the phone layout](docs/phone.png) · [Report a bug](https://github.com/linne/babysync/issues/new/choose)
 
-[See the phone layout in a browser](docs/phone.png)
+![A sample day in Tend showing two caregivers and their share of the scheduled tasks](docs/schedule.png)
 
 ## Try it locally
 
-Use Node.js 22.22.x and npm. Run as a regular user on a machine supported by embedded PostgreSQL.
+Use Node.js 22.22.x and npm. Run as a regular user on a machine supported by embedded PostgreSQL. The demo starts a fresh database each time and needs no external services.
 
 ```sh
+git clone https://github.com/linne/babysync.git
+cd babysync
 npm ci
 npm run demo
 ```
 
-Open [the registration page](http://127.0.0.1:4176/register). Use a fictional email address and a new password of at least eight characters. Choose **Add task → Nap → Start Timer**, refresh the page and choose **Done**. Look in **Log**. Apply a sample routine from **Today** and check that the completed nap stays in the log.
+**Use fictional data in the demo.** Open [the registration page](http://127.0.0.1:4176/register). Register with a made-up email address and a new password of at least eight characters. Choose **Add task → Nap → Start Timer**, refresh the page and choose **Done**. Look in **Log**. Apply a sample routine from **Today** and check that the completed nap stays in the log.
 
-The demo builds the web app and starts a temporary database on loopback. Each run starts empty. Stop with Ctrl+C. A private browser window keeps test cookies and timers separate. This mode has no email delivery, invitation delivery or photo storage.
+Stop with Ctrl+C. A private browser window keeps test cookies and timers separate. The local demo disables email, invitations and photo storage. Read the [release review](RELEASE_REVIEW.md) before operating a service or distributing signed apps.
 
 ## Run the checks
 
@@ -85,10 +87,12 @@ The legacy `base44` import name is a compatibility adapter to the local API. You
 
 ## Help and contributions
 
-Use the **Issues** tab on GitHub for questions, feature ideas and reproducible bugs. Include the affected platform and steps using a fictional household. For sensitive reports, follow the [security reporting guide](SECURITY.md). A GitHub-only release needs no email provider. Hosted installations supply their own operator contact and mail delivery settings.
+Use [GitHub Issues](https://github.com/linne/babysync/issues) for questions, feature ideas and reproducible bugs. Include the affected platform and steps using a fictional household. For sensitive reports, follow the [security reporting guide](SECURITY.md).
 
 For a pull request, explain the user-visible change, include a regression test for a bug fix and run `npm run verify`. Use synthetic data for screenshots.
 
 ## License
 
 The original BabySync code is available under the [MIT License](LICENSE). Dependencies and third-party material retain their own licenses. The code license does not grant rights to the Tend name or artwork.
+
+The web app includes components adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), copyright (c) 2023 shadcn. Those components are distributed under the same [MIT terms](LICENSE). Keep both copyright notices and the license with distributed copies.

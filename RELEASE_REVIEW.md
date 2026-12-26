@@ -1,12 +1,10 @@
-# Tend release review
+# BabySync release review
 
-December 25, 2026 · BabySync
+The [MIT-licensed source](LICENSE) includes a local demo, the web and mobile clients, and the server. The checks below used fictional households. Running a hosted service or distributing signed apps requires additional testing.
 
-**Ready for local evaluation with fictional households.** The source candidate passes a clean install and local regression tests. Publishing the source, operating a service and submitting signed apps each need different follow-up.
-
-| Target | Remaining decision or evidence |
+| Target | Status |
 | --- | --- |
-| Public source | The original project code is licensed under MIT. Confirm rights for branding, artwork and imported material. Use a fresh snapshot with no prior history. |
+| Source | The initial commit contains the reviewed release snapshot. The [README](README.md) covers local setup and contributions. |
 | Hosted service | Supply the operator details, domain, database, email provider and retention policy. Exercise real delivery, restore and deletion in staging. |
 | iOS and Android | Confirm identifiers, sign builds, test physical devices and verify store disclosures against the deployed service. |
 
@@ -21,7 +19,7 @@ December 25, 2026 · BabySync
 
 ## Local verification
 
-Used fictional data, Node.js 22.22.3 and clean installs of both lockfiles. The browser suite ran in Chrome at desktop and phone widths.
+The December 25, 2026 review used Node.js 22.22.3 and clean installs of both lockfiles. The browser suite ran in Chrome at desktop and phone widths.
 
 | Check | Result |
 | --- | --- |
@@ -37,12 +35,9 @@ The mobile client test uses an in-memory replacement for SecureStore. The mail t
 
 ## Public source
 
-- [x] Add the [MIT license](LICENSE) for the original code and declare it in the web and mobile packages. Check third-party terms separately, including any components copied into the source.
-- [ ] Confirm distribution rights for the application name, icon, splash artwork and imported material. Include applicable third-party notices before distributing compiled builds.
-- [ ] Use a new repository initialized from the reviewed source archive. Keep prior branches private. Historical revisions include deployment references, contact strings, an invitation URL and local tooling metadata. A pattern scan of 301 historical non-image files is only one safeguard.
-- [x] Check release files for common credential patterns, environment files and identifying content. Include only example environment files and fictional screenshots. Run the [clean install and checks](README.md#run-the-checks) on the release snapshot. Repeat after any changes.
-- [x] Use GitHub Issues for general support. Include a bug report template and [private reporting instructions](SECURITY.md). The source project requires no dedicated support mailbox.
-- [ ] On the new public repository, [enable private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) and confirm maintainers receive notifications. Test the reporting path without sending sensitive content.
+Run the [checks](README.md#run-the-checks) after changes. Keep credentials, private links, local device metadata and real household information out of commits and issue reports. Use [GitHub Issues](https://github.com/linne/babysync/issues) for ordinary bugs and [private reporting](SECURITY.md) for security concerns.
+
+Before distributing compiled apps, confirm rights for the app name and artwork and include the applicable third-party licenses and notices.
 
 ## Hosted service
 
