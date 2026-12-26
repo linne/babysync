@@ -1,0 +1,18 @@
+{
+  "name": "Tend",
+  "short_name": "Tend",
+  "description": "Shared schedules and activity logs for caregivers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#8FAE8B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

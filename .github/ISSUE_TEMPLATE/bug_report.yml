@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a problem using fictional data
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues may be public. Leave out names, photos, email addresses, tokens, calendar links and logs with personal details.
+        For security or privacy issues, follow SECURITY.md instead.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did it happen?
+      options:
+        - Web in a desktop browser
+        - Web in a phone browser
+        - iOS app
+        - Android app
+        - Server or local setup
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or app version and operating system
+      description: Include the browser version for a web issue.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce with fictional data
+      placeholder: |
+        1. Open Today.
+        2. Add a task.
+        3. Refresh the schedule.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
